@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Поздравление</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #0b1d3a, #1a2b50);
+      font-family: 'Montserrat', sans-serif;
+      color: white;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 100px;
+      font-size: 50px;
+      text-shadow: 0 0 20px gold, 0 0 40px rgba(255, 255, 255, 0.6);
+      animation: fadeIn 2s ease-out;
+    }
+
+    #photos img {
+      width: 200px;
+      margin: 10px;
+      border-radius: 12px;
+      border: 2px solid white;
+    }
+
+    .snowflake, .glitter {
+      position: absolute;
+      top: -10px;
+      user-select: none;
+      z-index: 9999;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    .snowflake { color: white; }
+    .glitter { color: #fffacd; }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+.garland-container {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.garland {
+  width: 80%;
+  height: 100px;
+}
+
+.light {
+  fill: red;
+  filter: drop-shadow(0 0 10px gold);
+  animation: blink 2s infinite alternate, swing 4s ease-in-out infinite;
+}
+
+.light:nth-child(2) { fill: yellow; animation-delay: 0.3s; }
+.light:nth-child(3) { fill: green; animation-delay: 0.6s; }
+.light:nth-child(4) { fill: blue; animation-delay: 0.9s; }
+.light:nth-child(5) { fill: purple; animation-delay: 1.2s; }
+.light:nth-child(6) { fill: orange; animation-delay: 1.5s; }
+.light:nth-child(7) { fill: pink; animation-delay: 1.8s; }
+.light:nth-child(8) { fill: cyan; animation-delay: 2.1s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes swing {
+  0% { transform: translateY(0px); }
+  25% { transform: translateY(-3px); }
+  50% { transform: translateY(0px); }
+  75% { transform: translateY(3px); }
+  100% { transform: translateY(0px); }
+}
+  </style>
+</head>
+<body>
+
+<div class="garland-container">
+  <svg class="garland" viewBox="0 0 800 100">
+    <path d="M0,50 C100,20 300,80 400,50 C500,20 700,80 800,50" stroke="#555" stroke-width="3" fill="transparent"/>
+    <circle class="light" cx="50" cy="50" r="12"></circle>
+    <circle class="light" cx="150" cy="35" r="12"></circle>
+    <circle class="light" cx="250" cy="65" r="12"></circle>
+    <circle class="light" cx="350" cy="50" r="12"></circle>
+    <circle class="light" cx="450" cy="35" r="12"></circle>
+    <circle class="light" cx="550" cy="65" r="12"></circle>
+    <circle class="light" cx="650" cy="50" r="12"></circle>
+    <circle class="light" cx="750" cy="35" r="12"></circle>
+  </svg>
+</div>
+
+  <h1 id="text">С Новым годом!</h1>
+  <div id="photos"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name") || "друг";
+    document.getElementById("text").innerText = `С Новым годом, ${name}! 🎉✨`;
+
+    const snowCount = 60;
+    for (let i = 0; i < snowCount; i++) {
+      const snow = document.createElement('div');
+      snow.classList.add('snowflake');
+      snow.style.left = Math.random() * window.innerWidth + 'px';
+      snow.style.fontSize = 10 + Math.random() * 20 + 'px';
+      snow.style.animationDuration = 5 + Math.random() * 10 + 's';
+      snow.innerText = '❄';
+      document.body.appendChild(snow);
+    }
+
+    const glitterCount = 30;
+    for (let i = 0; i < glitterCount; i++) {
+      const glitter = document.createElement('div');
+      glitter.classList.add('glitter');
+      glitter.style.left = Math.random() * window.innerWidth + 'px';
+      glitter.style.fontSize = 5 + Math.random() * 10 + 'px';
+      glitter.style.animationDuration = 2 + Math.random() * 4 + 's';
+      glitter.innerText = '✨';
+      document.body.appendChild(glitter);
+    }
+  </script>
+
+</body>
+</html>
