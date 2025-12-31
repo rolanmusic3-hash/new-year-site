@@ -156,7 +156,7 @@ function createFirework() {
     f.style.top = y+'px';
     f.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
     const angle = Math.random()*2*Math.PI;
-    const distance = 100 + Math.random()*150; // длинные фейерверки
+    const distance = 100 + Math.random()*150; 
     f.style.transform = `translate(0px,0px)`;
     f.style.transition = `transform 1.5s ease-out, opacity 1.5s ease-out`;
     document.body.appendChild(f);
